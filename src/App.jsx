@@ -1,7 +1,10 @@
 import { lazy, Suspense, useState } from 'react'
 import { useGameStore } from './state/useGameStore.js'
 import ClassicMode from './ui/ClassicMode.jsx'
+import ZoneModal from './ui/ZoneModal.jsx'
+import InteractPrompt from './ui/InteractPrompt.jsx'
 import './styles/classic.css'
+import './styles/game-ui.css'
 
 // Phaser is a large dependency (~390kB gzipped) — lazy-load it so
 // Classic Mode (the default landing experience) stays fast, and Game
@@ -26,6 +29,8 @@ export default function App() {
         >
           <PhaserGame />
         </Suspense>
+        <InteractPrompt />
+        <ZoneModal />
         <button
           onClick={() => setMode('classic')}
           style={{
