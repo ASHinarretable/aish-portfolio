@@ -68,6 +68,7 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
         </ul>
       </nav>
 
+      <main>
       <section id="hero" className="classic-hero classic-section">
         <div className="hero-bg" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
@@ -128,6 +129,7 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
         <Reveal><ContactContent /></Reveal>
         <Reveal as="p" className="footer-line">{contact.footer}</Reveal>
       </section>
+      </main>
     </div>
   )
 }

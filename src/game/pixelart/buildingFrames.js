@@ -146,5 +146,17 @@ export function buildMonumentFrame(kind) {
   return toRows(g)
 }
 
+// Hidden easter-egg prop — a small glowing "?" marker tucked in a far
+// corner of the map, off the main paths between districts.
+export function buildEasterEggFrame() {
+  const g = makeGrid(20, 20, '.')
+  rect(g, 6, 2, 8, 3, 'T')
+  rect(g, 13, 5, 3, 4, 'T')
+  rect(g, 9, 9, 4, 3, 'T')
+  rect(g, 9, 12, 3, 2, 'T')
+  rect(g, 9, 16, 3, 3, 'A')
+  return toRows(g)
+}
+
 export const BUILDING_WIDTH = W
 export const BUILDING_HEIGHT = H

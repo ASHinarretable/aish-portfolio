@@ -23,7 +23,7 @@ export default function Hud() {
         <div className="hud-xp-bar-wrap" aria-label={`${xp} XP`}>
           <div className="hud-xp-bar" style={{ width: `${progress * 100}%` }} />
         </div>
-        <button className="hud-btn" onClick={() => setPanelOpen(true)}>🏆</button>
+        <button className="hud-btn" onClick={() => setPanelOpen(true)} aria-label="View achievements">🏆</button>
         <button className="hud-btn" onClick={toggleMute} aria-label={isMuted ? 'Unmute' : 'Mute'}>
           {isMuted ? '🔇' : '🔊'}
         </button>

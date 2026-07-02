@@ -9,6 +9,7 @@ import {
   buildTowerFrame,
   buildBeaconFrame,
   buildMonumentFrame,
+  buildEasterEggFrame,
 } from '../pixelart/buildingFrames.js'
 import { TILE_LEGEND, buildPlainTileFrame, buildTraceTileFrame } from '../pixelart/tileFrames.js'
 
@@ -72,6 +73,7 @@ export default class BootScene extends Phaser.Scene {
     registerFrameTexture(this, 'office-ieee', buildOfficeFrame('G'), BUILDING_LEGEND)
     registerFrameTexture(this, 'skills-tower', buildTowerFrame(), BUILDING_LEGEND)
     registerFrameTexture(this, 'contact-beacon', buildBeaconFrame(), BUILDING_LEGEND)
+    registerFrameTexture(this, 'easter-egg-prop', buildEasterEggFrame(), BUILDING_LEGEND)
 
     KIOSK_IDS.forEach((key, i) => {
       registerFrameTexture(this, key, buildKioskFrame(KIOSK_SIGNS[i]), BUILDING_LEGEND)

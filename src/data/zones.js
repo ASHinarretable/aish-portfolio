@@ -26,4 +26,8 @@ export const ZONES = [
   { id: 'beyond-graduation', zoneId: 'beyond', itemId: 'graduation', x: 260, y: 380, texture: 'monument-gradcap', label: 'Graduation' },
 
   { id: 'contact-beacon', zoneId: 'contact', x: 860, y: 640, texture: 'contact-beacon', label: 'Contact' },
+
+  // Hidden easter egg — tucked in a far corner, off the paths between
+  // districts, not part of the main navigation.
+  { id: 'easter-egg', zoneId: 'easter-egg', x: 50, y: 690, texture: 'easter-egg-prop', label: '???' },
 ]

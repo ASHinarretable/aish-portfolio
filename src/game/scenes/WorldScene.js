@@ -2,11 +2,14 @@ import Phaser from 'phaser'
 import { ZONES } from '../../data/zones.js'
 import { useGameStore } from '../../state/useGameStore.js'
 import { onGameEvent } from '../bridge/gameEvents.js'
+import { playFootstep, playZoneEnter } from '../audio/sfx.js'
+import { XP } from '../../data/achievements.js'
 
 const WORLD_WIDTH = 960
 const WORLD_HEIGHT = 720
 const PLAYER_SPEED = 90
 const INTERACT_RADIUS = 44
+const FOOTSTEP_INTERVAL_MS = 260
 
 export default class WorldScene extends Phaser.Scene {
   constructor() {
@@ -42,6 +45,7 @@ export default class WorldScene extends Phaser.Scene {
     this.interactKey = this.input.keyboard.addKey('E')
 
     this.nearbyZone = null
+    this.lastFootstepAt = 0
 
     const offTouchMove = onGameEvent('touch-move', (dir) => { this.touchDirection = dir })
     const offTouchStop = onGameEvent('touch-stop', () => { this.touchDirection = null })
@@ -94,9 +98,16 @@ export default class WorldScene extends Phaser.Scene {
     this.updateFacingAndAnim(vx, vy)
     this.updateNearbyZone(store)
 
-    if ((vx !== 0 || vy !== 0) && !this.hasRegisteredMovement) {
-      this.hasRegisteredMovement = true
-      store.registerMovement()
+    if (vx !== 0 || vy !== 0) {
+      if (!this.hasRegisteredMovement) {
+        this.hasRegisteredMovement = true
+        store.registerMovement()
+      }
+      const now = this.time.now
+      if (!store.isMuted && now - this.lastFootstepAt > FOOTSTEP_INTERVAL_MS) {
+        this.lastFootstepAt = now
+        playFootstep()
+      }
     }
 
     if (Phaser.Input.Keyboard.JustDown(this.interactKey)) {
@@ -120,7 +131,19 @@ export default class WorldScene extends Phaser.Scene {
 
   tryInteract() {
     if (!this.nearbyZone) return
-    useGameStore.getState().enterZone(this.nearbyZone.zoneId, this.nearbyZone.itemId ?? null)
+    const store = useGameStore.getState()
+
+    if (this.nearbyZone.zoneId === 'easter-egg') {
+      if (!store.isMuted) playZoneEnter()
+      if (!store.unlockedAchievements.includes('easter_egg_found')) {
+        store.gainXp(XP.EASTER_EGG)
+        store.unlockAchievement('easter_egg_found')
+      }
+      return
+    }
+
+    if (!store.isMuted) playZoneEnter()
+    store.enterZone(this.nearbyZone.zoneId, this.nearbyZone.itemId ?? null)
   }
 
   updateFacingAndAnim(vx, vy) {
