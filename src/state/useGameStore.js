@@ -12,6 +12,9 @@ export const useGameStore = create(
       hasChosenMode: false,
       isMuted: false,
       activeZoneId: null,
+      activeItemId: null,
+      nearbyZoneId: null,
+      nearbyLabel: null,
       visitedZones: [],
       unlockedAchievements: [],
       xp: 0,
@@ -20,14 +23,20 @@ export const useGameStore = create(
 
       toggleMute: () => set((s) => ({ isMuted: !s.isMuted })),
 
-      enterZone: (zoneId) => {
-        set({ activeZoneId: zoneId })
+      setNearby: (zoneId, label) => {
+        const s = get()
+        if (s.nearbyZoneId === zoneId && s.nearbyLabel === label) return
+        set({ nearbyZoneId: zoneId, nearbyLabel: label })
+      },
+
+      enterZone: (zoneId, itemId = null) => {
+        set({ activeZoneId: zoneId, activeItemId: itemId })
         if (!get().visitedZones.includes(zoneId)) {
           set((s) => ({ visitedZones: [...s.visitedZones, zoneId] }))
         }
       },
 
-      exitZone: () => set({ activeZoneId: null }),
+      exitZone: () => set({ activeZoneId: null, activeItemId: null }),
 
       gainXp: (amount) => set((s) => ({ xp: s.xp + amount })),
 

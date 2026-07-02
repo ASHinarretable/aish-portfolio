@@ -1,9 +1,12 @@
 import Phaser from 'phaser'
 import { ZONES } from '../../data/zones.js'
+import { useGameStore } from '../../state/useGameStore.js'
+import { onGameEvent } from '../bridge/gameEvents.js'
 
 const WORLD_WIDTH = 960
 const WORLD_HEIGHT = 720
 const PLAYER_SPEED = 90
+const INTERACT_RADIUS = 44
 
 export default class WorldScene extends Phaser.Scene {
   constructor() {
@@ -36,6 +39,18 @@ export default class WorldScene extends Phaser.Scene {
 
     this.cursors = this.input.keyboard.createCursorKeys()
     this.wasd = this.input.keyboard.addKeys('W,A,S,D')
+    this.interactKey = this.input.keyboard.addKey('E')
+
+    this.nearbyZone = null
+
+    const offTouchMove = onGameEvent('touch-move', (dir) => { this.touchDirection = dir })
+    const offTouchStop = onGameEvent('touch-stop', () => { this.touchDirection = null })
+    const offTouchInteract = onGameEvent('touch-interact', () => this.tryInteract())
+    this.events.once('shutdown', () => {
+      offTouchMove()
+      offTouchStop()
+      offTouchInteract()
+    })
   }
 
   scatterTraceAccents() {
@@ -49,15 +64,24 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   update() {
+    const store = useGameStore.getState()
+
+    // A content modal is open — freeze the world so the character
+    // doesn't wander off behind it.
+    if (store.activeZoneId) {
+      this.player.setVelocity(0, 0)
+      return
+    }
+
     const speed = PLAYER_SPEED
     let vx = 0
     let vy = 0
 
-    if (this.cursors.left.isDown || this.wasd.A.isDown) vx = -speed
-    else if (this.cursors.right.isDown || this.wasd.D.isDown) vx = speed
+    if (this.cursors.left.isDown || this.wasd.A.isDown || this.touchDirection === 'left') vx = -speed
+    else if (this.cursors.right.isDown || this.wasd.D.isDown || this.touchDirection === 'right') vx = speed
 
-    if (this.cursors.up.isDown || this.wasd.W.isDown) vy = -speed
-    else if (this.cursors.down.isDown || this.wasd.S.isDown) vy = speed
+    if (this.cursors.up.isDown || this.wasd.W.isDown || this.touchDirection === 'up') vy = -speed
+    else if (this.cursors.down.isDown || this.wasd.S.isDown || this.touchDirection === 'down') vy = speed
 
     if (vx !== 0 && vy !== 0) {
       const norm = Math.SQRT1_2
@@ -68,6 +92,30 @@ export default class WorldScene extends Phaser.Scene {
     this.player.setVelocity(vx, vy)
     this.player.setDepth(this.player.y)
     this.updateFacingAndAnim(vx, vy)
+    this.updateNearbyZone(store)
+
+    if (Phaser.Input.Keyboard.JustDown(this.interactKey)) {
+      this.tryInteract()
+    }
+  }
+
+  updateNearbyZone(store) {
+    let closest = null
+    let closestDist = INTERACT_RADIUS
+    ZONES.forEach((zone) => {
+      const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, zone.x, zone.y)
+      if (d < closestDist) {
+        closestDist = d
+        closest = zone
+      }
+    })
+    this.nearbyZone = closest
+    store.setNearby(closest?.zoneId ?? null, closest?.label ?? null)
+  }
+
+  tryInteract() {
+    if (!this.nearbyZone) return
+    useGameStore.getState().enterZone(this.nearbyZone.zoneId, this.nearbyZone.itemId ?? null)
   }
 
   updateFacingAndAnim(vx, vy) {
