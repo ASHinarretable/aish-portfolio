@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { hero, contact, sectionMeta } from '../data/content.js'
 import { assetUrl } from '../utils/assetUrl.js'
+import { useGameStore } from '../state/useGameStore.js'
 import Reveal from './Reveal.jsx'
 import AboutContent from './sections/AboutContent.jsx'
 import ExperienceContent from './sections/ExperienceContent.jsx'
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
 
 export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner }) {
   const [scrolled, setScrolled] = useState(false)
+  const downloadResume = useGameStore((s) => s.downloadResume)
 
   useEffect(() => {
     function onScroll() {
@@ -49,6 +51,7 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
             <a
               href={assetUrl(hero.resumeFile)}
               download
+              onClick={() => downloadResume()}
               style={{ color: 'var(--accent)', border: '1px solid var(--accent)', padding: '0.3rem 0.9rem', borderRadius: '2px' }}
             >
               ↓ Resume
@@ -76,7 +79,7 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
         <div className="hero-ctas">
           <a href="#projects" className="btn btn-primary">View Work</a>
           <a href="#contact" className="btn btn-outline">Get in Touch</a>
-          <a href={assetUrl(hero.resumeFile)} download className="btn btn-outline">↓ Resume</a>
+          <a href={assetUrl(hero.resumeFile)} download onClick={() => downloadResume()} className="btn btn-outline">↓ Resume</a>
         </div>
       </section>
 

@@ -1,6 +1,9 @@
 import { skills } from '../../data/content.js'
+import { useGameStore } from '../../state/useGameStore.js'
 
 export default function SkillsContent() {
+  const viewCert = useGameStore((s) => s.viewCert)
+
   return (
     <div className="skills-layout">
       <div>
@@ -27,7 +30,13 @@ export default function SkillsContent() {
             >
               <div className="cert-name">{cert.name}</div>
               <div className="cert-org">{cert.org}</div>
-              <a href={cert.url} target="_blank" rel="noreferrer" className="cert-badge">
+              <a
+                href={cert.url}
+                target="_blank"
+                rel="noreferrer"
+                className="cert-badge"
+                onClick={() => viewCert(cert.id)}
+              >
                 View Badge ↗
               </a>
             </div>

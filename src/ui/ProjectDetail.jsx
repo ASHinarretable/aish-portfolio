@@ -1,7 +1,15 @@
+import { useEffect } from 'react'
 import { projects } from '../data/content.js'
+import { useGameStore } from '../state/useGameStore.js'
 
 export default function ProjectDetail({ itemId }) {
+  const viewProject = useGameStore((s) => s.viewProject)
   const p = projects.find((proj) => proj.id === itemId)
+
+  useEffect(() => {
+    if (p) viewProject(p.id)
+  }, [p, viewProject])
+
   if (!p) return null
 
   return (

@@ -94,6 +94,11 @@ export default class WorldScene extends Phaser.Scene {
     this.updateFacingAndAnim(vx, vy)
     this.updateNearbyZone(store)
 
+    if ((vx !== 0 || vy !== 0) && !this.hasRegisteredMovement) {
+      this.hasRegisteredMovement = true
+      store.registerMovement()
+    }
+
     if (Phaser.Input.Keyboard.JustDown(this.interactKey)) {
       this.tryInteract()
     }

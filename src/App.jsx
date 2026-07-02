@@ -3,6 +3,8 @@ import { useGameStore } from './state/useGameStore.js'
 import ClassicMode from './ui/ClassicMode.jsx'
 import ZoneModal from './ui/ZoneModal.jsx'
 import InteractPrompt from './ui/InteractPrompt.jsx'
+import Hud from './ui/Hud.jsx'
+import AchievementToast from './ui/AchievementToast.jsx'
 import './styles/classic.css'
 import './styles/game-ui.css'
 
@@ -31,10 +33,12 @@ export default function App() {
         </Suspense>
         <InteractPrompt />
         <ZoneModal />
+        <Hud />
+        <AchievementToast />
         <button
           onClick={() => setMode('classic')}
           style={{
-            position: 'fixed', top: '0.75rem', left: '0.75rem', zIndex: 50,
+            position: 'fixed', top: '0.75rem', left: '0.75rem', zIndex: 210,
             background: 'var(--surface2)', color: 'var(--accent)',
             border: '1px solid var(--border)', borderRadius: '2px',
             padding: '0.4rem 0.8rem', fontFamily: 'var(--font-mono)',
