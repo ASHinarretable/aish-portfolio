@@ -31,7 +31,9 @@ export default class WorldScene extends Phaser.Scene {
 
     this.player = this.physics.add.sprite(480, 440, 'player-idleDown')
     this.player.setCollideWorldBounds(true)
-    this.player.setSize(12, 8).setOffset(2, 14)
+    // Texture is 20x28 grid baked at 3x scale (60x84 px); collide with
+    // the feet region only so the head can overlap building bottoms.
+    this.player.setSize(36, 14).setOffset(12, 66)
     this.player.setDepth(this.player.y)
     this.facing = 'down'
 

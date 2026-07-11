@@ -21,6 +21,7 @@ const NAV_ITEMS = [
 
 export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner }) {
   const [scrolled, setScrolled] = useState(false)
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'dark')
   const downloadResume = useGameStore((s) => s.downloadResume)
 
   useEffect(() => {
@@ -30,6 +31,13 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(newTheme)
+    document.documentElement.setAttribute('data-theme', newTheme)
+    localStorage.setItem('theme-preference', newTheme)
+  }
 
   return (
     <div className="classic">
@@ -57,15 +65,16 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
               ↓ Resume
             </a>
           </li>
-          <li>
-            <button
-              onClick={onPlayGame}
-              style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--muted)', padding: '0.3rem 0.9rem', borderRadius: '2px', letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
-            >
-              🎮 Play
-            </button>
-          </li>
         </ul>
+        <div className="nav-actions">
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+          <button onClick={onPlayGame} className="nav-play">🎮 Play</button>
+        </div>
       </nav>
 
       <main>

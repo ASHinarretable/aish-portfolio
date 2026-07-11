@@ -13,7 +13,7 @@ export function createGameConfig(parent) {
     parent,
     width: DESIGN_WIDTH,
     height: DESIGN_HEIGHT,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#0a0e27',
     pixelArt: true,
     antialias: false,
     render: {
