@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
+import { ReactLenis } from 'lenis/react'
 import { useGameStore } from './state/useGameStore.js'
 import ClassicMode from './ui/ClassicMode.jsx'
 import ZoneModal from './ui/ZoneModal.jsx'
@@ -55,10 +56,12 @@ export default function App() {
   }
 
   return (
-    <ClassicMode
-      showBanner={!hasChosenMode && !bannerDismissed}
-      onDismissBanner={() => setBannerDismissed(true)}
-      onPlayGame={() => setMode('game')}
-    />
+    <ReactLenis root options={{ lerp: 0.1, duration: 1.2, smoothWheel: true, anchors: true }}>
+      <ClassicMode
+        showBanner={!hasChosenMode && !bannerDismissed}
+        onDismissBanner={() => setBannerDismissed(true)}
+        onPlayGame={() => setMode('game')}
+      />
+    </ReactLenis>
   )
 }
