@@ -2,9 +2,9 @@
 // instead of raw hex, and tied to the site's CSS custom properties
 // (--accent / --accent2) to keep the game world visually cohesive.
 export const PALETTE = {
-  accent: '#ff006e',      // hot pink
-  accent2: '#8338ec',     // purple
-  bg: '#0a0e27',          // space-dark blue
+  accent: '#b8ff57',      // neon green
+  accent2: '#57ffd4',     // teal
+  bg: '#0a0e27',          // dark blue
   panel: '#111629',
   panel2: '#1a1f3a',
   border: '#2a2f4a',
@@ -19,7 +19,7 @@ export const PALETTE = {
   pantsShadow: '#385f7d',
   shoes: '#f5f5f5',       // white sneakers
   headphones: '#2a2a2a',  // black headphones
-  headphonesBracket: '#8338ec', // purple accent on headphones
+  headphonesBracket: '#57ffd4', // teal accent on headphones
   belt: '#8b6f47',        // brown belt
   outline: '#000000',
   white: '#ffffff',

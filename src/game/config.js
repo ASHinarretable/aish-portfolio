@@ -20,7 +20,7 @@ export function createGameConfig(parent) {
       preserveDrawingBuffer: true,
     },
     scale: {
-      mode: Phaser.Scale.FIT,
+      mode: Phaser.Scale.FILL,
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
     // Chrome throttles/suspends requestAnimationFrame in unfocused or
