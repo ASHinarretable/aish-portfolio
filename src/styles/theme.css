@@ -1,8 +1,8 @@
 /* Dark mode (default) */
 :root {
-  --bg: #0a0e27;
-  --surface: #111629;
-  --surface2: #1a1f3a;
+  --bg: #000000;
+  --surface: #0d0d0d;
+  --surface2: #1a1a1a;
   --accent: #b8ff57;
   --accent2: #57ffd4;
   --text: #f0ede8;
@@ -10,8 +10,8 @@
   --muted: #8a8a8a;
   --border: #2a2f4a;
   --on-accent: #000000;
-  --nav-bg: rgba(10, 14, 39, 0.95);
-  --overlay: rgba(10, 14, 39, 0.85);
+  --nav-bg: rgba(0, 0, 0, 0.95);
+  --overlay: rgba(0, 0, 0, 0.85);
   --accent-tint: rgba(184, 255, 87, 0.12);
   --accent-tint-strong: rgba(184, 255, 87, 0.25);
   --accent2-tint: rgba(87, 255, 212, 0.12);

@@ -25,9 +25,9 @@ export default function PhaserGame() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        // The game world is space-themed and always dark, independent of
+        // The game world is always dark with neon accents, independent of
         // the site's light/dark theme — pin the letterbox color to match.
-        background: '#0a0e27',
+        background: '#000000',
       }}
     />
   )
