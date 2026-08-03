@@ -5,6 +5,7 @@ import { hero, contact, sectionMeta } from '../data/content.js'
 import { assetUrl } from '../utils/assetUrl.js'
 import { useGameStore } from '../state/useGameStore.js'
 import { useMagnetic } from '../hooks/useMagnetic.js'
+import CustomCursor from './CustomCursor.jsx'
 import Reveal from './Reveal.jsx'
 import AboutContent from './sections/AboutContent.jsx'
 import ExperienceContent from './sections/ExperienceContent.jsx'
@@ -68,6 +69,7 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
 
   return (
     <div className="classic">
+      <CustomCursor />
       {showBanner && (
         <div className="mode-banner" role="banner">
           <span>🎮 There's an interactive version of this site — explore a whole pixel world.</span>

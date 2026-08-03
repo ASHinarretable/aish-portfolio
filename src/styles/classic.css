@@ -5,6 +5,28 @@
   .classic { --gutter: 1.25rem; }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .classic, .classic a, .classic button,
+  .classic .project-card, .classic .cert-card, .classic .beyond-card { cursor: none; }
+}
+.custom-cursor-dot {
+  position: fixed; top: 0; left: 0; width: 10px; height: 10px;
+  background: var(--accent); border-radius: 50%; pointer-events: none;
+  z-index: 9999; transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s; mix-blend-mode: difference;
+}
+.custom-cursor-ring {
+  position: fixed; top: 0; left: 0; width: 36px; height: 36px;
+  border: 1px solid var(--accent-tint-strong); border-radius: 50%; pointer-events: none;
+  z-index: 9998; transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+}
+.custom-cursor-dot.cursor-hover { width: 18px; height: 18px; }
+.custom-cursor-ring.cursor-hover { width: 52px; height: 52px; }
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-dot, .custom-cursor-ring { display: none; }
+}
+
 nav.classic-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
