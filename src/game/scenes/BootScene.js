@@ -13,7 +13,7 @@ import {
 } from '../pixelart/buildingFrames.js'
 import { TILE_LEGEND, buildPlainTileFrame, buildTraceTileFrame } from '../pixelart/tileFrames.js'
 
-const PLAYER_SCALE = 3
+const PLAYER_SCALE = 2.5
 
 const KIOSK_SIGNS = ['A', 'T', 'G', 'A', 'T', 'G']
 const KIOSK_IDS = [
