@@ -29,7 +29,7 @@ export const ACHIEVEMENTS = [
   { id: 'skills_visited', label: 'Leveled Up', desc: 'Visited the Skills & Certifications district.' },
   { id: 'beyond_visited', label: 'More Than Code', desc: 'Visited the Beyond the Code district.' },
   { id: 'contact_visited', label: "Let's Talk", desc: 'Visited the Contact beacon.' },
-  { id: 'all_projects_viewed', label: 'Full Portfolio Review', desc: 'Opened all 6 project kiosks.' },
+  { id: 'all_projects_viewed', label: 'Full Portfolio Review', desc: 'Opened all 7 project kiosks.' },
   { id: 'all_certs_viewed', label: 'Credentialed', desc: 'Viewed all 5 certification badges.' },
   { id: 'resume_downloaded', label: 'Paper Trail', desc: 'Downloaded the resume.' },
   { id: 'fully_connected', label: 'Fully Connected', desc: 'Clicked email, LinkedIn, and GitHub.' },

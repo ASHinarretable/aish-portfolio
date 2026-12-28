@@ -1,0 +1,57 @@
+/* Skills: solid capsules with real weight, on a plain, quiet surface. */
+.pit {
+  --u: 20px; --pit: #eef1f5;
+  position: relative; height: clamp(520px, 74vh, 700px); overflow: hidden; border-radius: 28px;
+  background: var(--pit); color: #1b2040; user-select: none; -webkit-user-select: none;
+}
+.pit ul { list-style: none; margin: 0; padding: 0; }
+.pill {
+  position: absolute; left: 0; top: 0; padding: 0.64em 1.15em; border-radius: 999px; white-space: nowrap; will-change: transform;
+  font: 600 var(--u)/1.15 var(--font-display); letter-spacing: -0.02em; cursor: grab; touch-action: pan-y;
+}
+.pill span { display: block; pointer-events: none; transition: transform 0.4s cubic-bezier(0.3, 1, 0.3, 1); }
+.pill.flip span { transform: rotate(180deg); }
+.pill.held { cursor: grabbing; z-index: 2; }
+.sorted .pill { cursor: default; }
+.tone-0 { background: #1b2040; color: #fff; }
+.tone-1 { background: #2459bd; color: #fff; }
+.tone-2 { background: #fff; color: #1b2040; }
+.tone-3 { background: #f2b632; color: #1b2040; }
+.tone-4 { background: #c9d3e2; color: #1b2040; }
+.pit-title { position: absolute; left: 0; top: 0; margin: 0; font: 700 1.05rem/26px var(--font-display); letter-spacing: -0.01em; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.sorted .pit-title { opacity: 1; transition: opacity 0.6s 0.7s; }
+
+.pit-switch { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); z-index: 3; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgba(27, 32, 64, 0.09); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.pit-switch::before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: #fff; box-shadow: 0 1px 4px rgba(27, 32, 64, 0.2); transition: transform 0.45s cubic-bezier(0.3, 1, 0.3, 1); }
+.sorted .pit-switch::before { transform: translateX(100%); }
+.pit-switch button { position: relative; border: 0; background: none; padding: 0.5rem 1.35rem; border-radius: 999px; color: #1b2040; font: 600 0.92rem var(--font-display); cursor: pointer; }
+.pit-switch button:focus-visible, .certs a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.certs-title { margin: 4.5rem 0 1.25rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.certs a { display: flex; flex-direction: column; height: 100%; min-height: 190px; padding: 1.5rem 1.6rem; border-radius: 24px; background: var(--leaf); color: var(--text); text-decoration: none; transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.5s; }
+.certs a:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -22px rgba(27, 32, 64, 0.55); }
+.certs-org { font-size: 0.88rem; color: var(--muted); }
+.certs-name { margin: 0.35rem 0 1.25rem; font-size: 1.28rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.certs-go { margin-top: auto; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+.certs-go i { display: inline-block; font-style: normal; transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1); }
+.certs a:hover i { transform: translate(3px, -3px); }
+
+:root[data-theme="dark"] .pit { --pit: #12162b; color: #f2f4fb; }
+:root[data-theme="dark"] .tone-0 { background: #f2f4fb; color: #1b2040; }
+:root[data-theme="dark"] .tone-1 { background: #4d83ea; color: #0d1226; }
+:root[data-theme="dark"] .tone-2 { background: #333b66; color: #fff; }
+:root[data-theme="dark"] .tone-4 { background: #8492b5; color: #0d1226; }
+:root[data-theme="dark"] .pit-switch { background: rgba(255, 255, 255, 0.14); }
+:root[data-theme="dark"] .pit-switch::before { background: #434c7a; }
+:root[data-theme="dark"] .pit-switch button { color: #fff; }
+
+@media (max-width: 899px) { .certs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699px) {
+  .pit { height: 640px; border-radius: 22px; }
+  .pit-switch { top: 14px; }
+  .pit-title { font-size: 0.95rem; }
+  .certs-title { margin-top: 3rem; }
+}
+@media (max-width: 519px) { .certs { grid-template-columns: 1fr; } .certs a { min-height: 0; } }
+@media (max-width: 900px) { .pit, .certs, .certs-title { margin-inline: 14px; } }

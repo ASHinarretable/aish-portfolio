@@ -9,12 +9,13 @@ export const ZONES = [
   { id: 'exp-schneider', zoneId: 'experience', x: 680, y: 170, texture: 'office-schneider', label: 'Schneider Electric' },
   { id: 'exp-ieee', zoneId: 'experience', x: 760, y: 170, texture: 'office-ieee', label: 'IEEE Bombay & Alhansat' },
 
-  { id: 'proj-visual-alchemy', zoneId: 'projects', itemId: 'visual-alchemy', x: 280, y: 520, texture: 'kiosk-visual-alchemy', label: 'Visual Alchemy' },
-  { id: 'proj-water-reminder', zoneId: 'projects', itemId: 'water-reminder', x: 360, y: 520, texture: 'kiosk-water-reminder', label: 'Water Reminder' },
-  { id: 'proj-image-extractor', zoneId: 'projects', itemId: 'image-extractor', x: 440, y: 520, texture: 'kiosk-image-extractor', label: 'Image Extractor' },
-  { id: 'proj-resume-analyzer', zoneId: 'projects', itemId: 'resume-analyzer', x: 280, y: 600, texture: 'kiosk-resume-analyzer', label: 'Resume Analyzer' },
-  { id: 'proj-multi-bank', zoneId: 'projects', itemId: 'multi-bank', x: 360, y: 600, texture: 'kiosk-multi-bank', label: 'Multi-Bank Management' },
-  { id: 'proj-denigen', zoneId: 'projects', itemId: 'denigen', x: 440, y: 600, texture: 'kiosk-denigen', label: 'Denigen' },
+  { id: 'proj-vane', zoneId: 'projects', itemId: 'vane', x: 280, y: 520, texture: 'kiosk-vane', label: 'Vane' },
+  { id: 'proj-payguard', zoneId: 'projects', itemId: 'payguard', x: 360, y: 520, texture: 'kiosk-payguard', label: 'PayGuard' },
+  { id: 'proj-bappa-check', zoneId: 'projects', itemId: 'bappa-check', x: 440, y: 520, texture: 'kiosk-bappa-check', label: 'bappa-check' },
+  { id: 'proj-jobfit', zoneId: 'projects', itemId: 'jobfit', x: 280, y: 600, texture: 'kiosk-jobfit', label: 'JobFit' },
+  { id: 'proj-vajra', zoneId: 'projects', itemId: 'vajra', x: 360, y: 600, texture: 'kiosk-vajra', label: 'Vajra' },
+  { id: 'proj-visual-alchemy', zoneId: 'projects', itemId: 'visual-alchemy', x: 440, y: 600, texture: 'kiosk-visual-alchemy', label: 'Visual Alchemy' },
+  { id: 'proj-water-reminder', zoneId: 'projects', itemId: 'water-reminder', x: 360, y: 670, texture: 'kiosk-water-reminder', label: 'Water Reminder' },
 
   { id: 'skills-tower', zoneId: 'skills', x: 480, y: 100, texture: 'skills-tower', label: 'Skills & Certifications' },
 

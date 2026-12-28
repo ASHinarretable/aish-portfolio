@@ -1,0 +1,52 @@
+.story { position: fixed; inset: 0; z-index: 220; overflow: hidden; background: var(--c1); color: #fff; font-family: var(--font-display); cursor: pointer; }
+.story-stage, .story-canvas, .story-flash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.story-canvas { pointer-events: none; }
+.story-night { --c1: #0d1024; --c2: #1b2350; --c3: #14193a; --word: #3a4a96; }
+.story-sunset { --c1: #f0663f; --c2: #ffc14a; --c3: #f58a45; --word: #fff4d8; }
+.story-day { --c1: #3f86dd; --c2: #a9d2f7; --c3: #6cabe9; --word: #fff; }
+.story-neon { --c1: #241a52; --c2: #e0487f; --c3: #6a2c7c; --word: #ffcf5c; }
+.story-festival { --c1: #c63a24; --c2: #ffb52e; --c3: #e3692a; --word: #ffe9b0; }
+.story-finale { --c1: #1b2350; --c2: #f0663f; --c3: #7a3767; --word: #fff; }
+
+/* Two-tone poster rays from behind her, on a sky that fades to the horizon. */
+.story-stage { background: linear-gradient(var(--c1), var(--c3) 52%, var(--c2)); }
+.story-rays {
+  position: absolute; left: 50%; top: 100%; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax;
+  background: repeating-conic-gradient(var(--c2) 0 7deg, transparent 7deg 15deg); opacity: 0.32;
+  -webkit-mask: radial-gradient(circle, #000 12%, transparent 48%); mask: radial-gradient(circle, #000 12%, transparent 48%);
+}
+.story-word {
+  position: absolute; left: 0; right: 0; top: 9%; display: flex; justify-content: center;
+  font-size: min(calc(93vw / var(--n)), 30vh); font-weight: 800; line-height: 1; letter-spacing: 0; color: var(--word); white-space: nowrap;
+}
+.story-word i { font-style: normal; clip-path: inset(0 -0.2em); margin-inline: -0.015em; padding: 0.06em 0 0.1em; }
+.story-word span { display: inline-block; }
+
+.story-panels { position: absolute; inset: 0; display: flex; gap: 14px; transform: skewX(-9deg) scaleX(1.2); }
+.story-panel { flex: 1; overflow: hidden; border-inline: 5px solid var(--c1); }
+.story-panel img { width: 100%; height: 100%; object-fit: cover; transform: skewX(9deg) scale(1.35); display: block; }
+.story-panels::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--c1), transparent 90%, var(--c1)), color-mix(in srgb, var(--c1) 45%, transparent); opacity: 0.85; }
+.story-panels.n1 { left: 60%; right: -6%; }
+
+.story-flash { background: #fff; opacity: 0; pointer-events: none; }
+.story-line {
+  position: absolute; inset: auto 0 0; height: max(21vh, 150px); background: #12162d;
+  display: flex; align-items: center; justify-content: center; padding: 0 1.5rem;
+  font-size: clamp(1.1rem, 2.1vw, 1.65rem); font-weight: 600; line-height: 1.4;
+}
+.story-line p:first-child { width: min(44rem, 100%); min-height: 2.8em; }
+.story-skip { position: absolute; right: 24px; top: 20px; background: #12162d; color: #fff; border: 0; border-radius: 99px; padding: 0.65rem 1.2rem; font-weight: 700; font-size: 0.9rem; }
+.story-skip:hover, .story-skip:focus-visible { background: #fff; color: #12162d; }
+
+.story-title { position: absolute; inset: 9% 0 auto; text-align: center; z-index: 1; }
+.story-title h1 { font-size: clamp(2.6rem, 9vw, 8.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
+.story-title p { font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 600; margin: 1rem 0 1.75rem; }
+.story-buttons { display: flex; gap: 12px; justify-content: center; }
+.story-buttons button { background: #ffcf5c; color: #1b2040; border: 0; border-radius: 99px; padding: 0.85rem 2rem; font-weight: 800; font-size: 1.05rem; }
+.story-buttons .ghost { background: #12162d; color: #fff; }
+.story-buttons button:hover, .story-buttons button:focus-visible { background: #fff; color: #1b2040; }
+
+@media (max-width: 700px) {
+  .story-word { top: 17%; }
+  .story-title { top: 16%; }
+}

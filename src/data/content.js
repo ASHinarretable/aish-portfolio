@@ -2,22 +2,23 @@
 // Consumed by both Game Mode (zone modals) and Classic Mode (section components).
 
 export const hero = {
-  tag: 'AI/ML Engineer · Pune, India',
+  tag: 'AI Engineer · Building AI Agents & Intelligent Systems',
   name: ['Aishwarya', 'Pawar.'],
   title:
-    'Building intelligent systems that reduce friction — from capital markets platforms to LLM-powered tools.',
+    'I build LLM-powered agents, ship AI into production, and lead the DevSecOps that keeps it running — from capital markets platforms to open-source tools.',
   resumeFile: 'Aishwarya_P_Resume.pdf',
+  photo: 'professionalme.png',
 }
 
 export const about = {
   eyebrow: 'About',
   highlight: 'I make AI work in production, not just in notebooks.',
   paragraphs: [
-    'I\'m a software engineer at <strong>Synechron</strong>, working on a live investment-grade bond syndication platform for <strong>Mizuho Americas</strong>. I build things end-to-end — from LLM pipelines and RAG systems to Angular frontends and test automation frameworks.',
+    'I\'m an AI engineer at <strong>Synechron</strong>, working across two systems for <strong>Mizuho Americas</strong> — the IG Syndicate investment platform and a Banking MMM analytics dashboard. I build end-to-end, from LLM pipelines and RAG systems to Angular frontends and test automation frameworks, debug legacy code, and lead DevOps/security operations.',
     'Before this, I interned at <strong>Schneider Electric</strong> where I automated document processing with NLP, cutting manual effort by 70%. I like systems that actually save people time.',
     'Outside of code — I\'ve led a college AR/VR club, played dhol in Dhol Tasha, performed in dance and drama, and launched a sustainable fashion venture upcycling denim. I contain multitudes.',
   ],
-  chips: ['Python', 'LangChain', 'RAG', 'FastAPI', 'Angular', 'Playwright', 'React Native', 'Svelte', 'NLP'],
+  chips: ['Python', 'LLMs', 'AWS', 'REST APIs', 'LangChain', 'RAG', 'FastAPI', 'Angular', 'Playwright'],
   photos: [
     { src: 'portfolio_me1.jpg', alt: 'Aishwarya Pawar, portrait photo 1' },
     { src: 'portfolio_me2.jpg', alt: 'Aishwarya Pawar, portrait photo 2' },
@@ -34,13 +35,34 @@ export const experience = [
     id: 'synechron',
     company: 'Synechron',
     date: 'Jun 2025 – Present',
-    role: 'Software Engineer — AI & Full Stack',
+    role: 'AI Engineer',
     sub: 'Client: Mizuho Americas · Pune',
-    bullets: [
-      'Maintained <strong>99.9% uptime</strong> on a live investment-grade bond syndication platform supporting real-time capital markets operations',
-      'Shipped full-stack features across <strong>Python, Node.js, Angular</strong> in bi-weekly sprints, cutting delivery time by ~20%',
-      'Built a <strong>Playwright + Pytest</strong> test automation framework achieving 93% coverage and 40% fewer regression defects',
-      'Developed a Python pipeline to auto-generate PowerPoint reports — eliminated <strong>8+ hours</strong> of manual effort per weekly cycle',
+    description:
+      'Maintained, debugged, and enhanced production applications while shipping new features based on business requirements. Led security and DevOps operations for the team.',
+    projects: [
+      {
+        name: 'Development & Bug Fixes',
+        bullets: [
+          'Debugged and refactored poorly written AI-generated code from legacy systems, identifying root causes and implementing robust solutions in <strong>Python and Angular</strong>',
+          'Shipped new features and critical bug fixes across multiple applications, deployed via <strong>Azure</strong> and orchestrated through <strong>Jenkins CI/CD</strong> pipelines',
+          'Wrote and maintained <strong>Pytest</strong> test suites to ensure code quality and prevent regression in production environments',
+        ],
+      },
+      {
+        name: 'Security & DevOps Leadership',
+        bullets: [
+          'Owned end-to-end <strong>Jenkins pipeline management</strong> and automated security scanning for the engineering team',
+          'Developed a real-time <strong>security operations dashboard</strong> tracking vulnerability status, risk levels, repository health, Jenkins pipeline status, and DevSecOps tickets (AVITs)',
+          'Automated security scanning in CI/CD pipelines, reducing vulnerability detection and resolution time by <strong>70%</strong>',
+        ],
+      },
+      {
+        name: 'Operational Impact',
+        bullets: [
+          'Monitored and tracked security waivers and compliance metrics across projects and repositories',
+          'Collaborated with the DevSecOps team to address critical vulnerabilities and maintain security posture',
+        ],
+      },
     ],
   },
   {
@@ -48,95 +70,185 @@ export const experience = [
     company: 'Schneider Electric',
     date: 'Jun 2024 – Dec 2024',
     role: 'Data Analyst Intern',
-    sub: 'Mumbai',
-    bullets: [
-      'Deployed an automated <strong>PDF-to-Excel extraction pipeline</strong> using NLP/NER, cutting manual effort by 70% and tripling throughput',
-      'Built an <strong>LLM + LangChain chatbot</strong> for internal query resolution — 65% faster response time, deflecting ~30 requests weekly',
+    sub: 'Powai, Mumbai · Team of 8',
+    description:
+      'Developed AI-powered solutions to streamline data extraction, automate candidate screening, and enhance data analysis, contributing to improved efficiency and decision-making within the organization.',
+    projects: [
+      {
+        name: 'Data Extraction from PDF to Excel',
+        bullets: [
+          'Developed a <strong>Python</strong> application using <strong>Streamlit</strong> for a user-friendly interface',
+          'Employed <strong>Named Entity Recognition</strong> and NLP techniques to extract relevant data from PDF documents and organize it efficiently into Excel spreadsheets',
+        ],
+        tech: ['Python', 'Streamlit', 'NLP', 'NER', 'MS Excel'],
+      },
+      {
+        name: 'GenAI Projects',
+        bullets: [
+          '<strong>Resume Chatbot</strong> — a conversational AI chatbot using LangChain and LLMs to interact with resumes, giving HR departments insights and automating candidate screening',
+          '<strong>Excel Chatbot</strong> — an AI-powered chatbot to interact with CSV files, helping R&D teams explore data and derive actionable insights',
+        ],
+        tech: ['Python', 'LangChain', 'LLMs', 'ML Algorithms', 'Streamlit'],
+      },
+      {
+        name: 'Analytics & Research',
+        bullets: [
+          '<strong>R&D Dashboard</strong> — built dynamic dashboards visualizing key business metrics from SQL and CSV, with filters and interactive charts',
+          '<strong>Competitive Intelligence using AI</strong> — researched and gathered competitive information with AI-powered tools',
+          '<strong>Sustainability Data Analysis</strong> — analyzed environmental impact and sustainability metrics',
+          '<strong>Tableau-Integrated Chatbot</strong> — built conversational, more intuitive access to Tableau dashboards and insights',
+        ],
+        tech: ['Tableau', 'SQL'],
+      },
     ],
   },
   {
     id: 'ieee',
     company: 'IEEE Bombay & Alhansat',
-    date: 'Short-term internship',
-    role: 'Frontend Intern',
-    sub: 'Remote',
-    bullets: [
-      'Built an <strong>image extractor website</strong> using Svelte, enabling users to extract and download images from web pages',
-      'Gained hands-on experience with <strong>Svelte\'s reactive architecture</strong> and component-driven frontend development',
+    date: 'Sep 2023 – Oct 2023',
+    role: 'Full Stack Developer',
+    sub: 'Remote · Team of 4',
+    description:
+      'Contributed to a web application that leverages AI and ML to extract images from various sources, working alongside Alhansat Solutions with a focus on frontend development in Svelte.',
+    projects: [
+      {
+        name: 'Image Extraction Website (Svelte)',
+        bullets: [
+          'Developed a user-friendly interface using <strong>HTML, CSS, and JavaScript</strong>',
+          'Implemented responsive design for cross-platform compatibility across devices and screen sizes',
+          'Collaborated closely with UI/UX designers to bring their designs to life and ensure a seamless user experience',
+          'Assisted with data models and database management (<strong>SQL</strong>) to support the image-extraction process',
+          'Used <strong>BeautifulSoup</strong> web-scraping techniques to efficiently extract image URLs and metadata from web pages',
+          'Wrote unit and integration tests to catch bugs early in the development process',
+        ],
+        tech: ['Microsoft SQL Server', 'Visual Studio', 'BeautifulSoup'],
+      },
     ],
+    functionalExpertise: ['Web Service Applications', 'Application Development', 'Graphic Design', 'Web Scraping'],
   },
 ]
 
+// Project sections, in display order. Each project's `group` matches an id here.
+export const projectGroups = [
+  { id: 'current', title: 'Working on currently' },
+  { id: 'open-source', title: 'Open source' },
+  { id: 'previous', title: 'Previous projects' },
+]
+
+// `video.youtubeId`: paste the ID from a YouTube link (the part after v=) and the
+// project modal embeds YouTube instead of the local clip in public/assets/demos/.
 export const projects = [
   {
+    id: 'vane',
+    group: 'current',
+    num: '01 / Voice Assistant · AI Agents',
+    metric: '🎙️',
+    name: 'Vane',
+    status: 'Live, still building',
+    desc: 'A personal assistant you can talk to. Say or type your day and Vane sorts it by what is urgent and important, then helps you keep up with your routines and calendar. AI processing is opt-in, and every action it takes in another app waits for your tap.',
+    tags: ['Next.js', 'NestJS', 'PostgreSQL', 'pgvector', 'Gemini', 'MCP'],
+    link: 'https://www.heyvane.in',
+    linkLabel: 'Try Vane',
+    screenshots: ['project-vane-1.jpg', 'project-vane-2.jpg', 'project-vane-3.jpg', 'project-vane-4.jpg'],
+    video: { youtubeId: '', file: 'demos/vane.mp4' },
+  },
+  {
+    id: 'payguard',
+    group: 'open-source',
+    num: '02 / AI Agent Safety · Payments',
+    metric: '🛡️',
+    name: 'PayGuard',
+    desc: 'An open-source safety proxy for AI agents that move money. It sits between the agent and the payment provider, and blocks or escalates refunds that should not happen. In a Razorpay test account, all 3 planted refund scams went to a human instead of being paid.',
+    tags: ['Python', 'MCP', 'LLM Evals', 'Next.js', 'Open Source'],
+    link: 'https://github.com/ASHinarretable/PayGuard',
+    demo: { url: 'https://ashinarretable.github.io/PayGuard/', label: 'Live demo' },
+    screenshots: ['project-payguard-1.jpg', 'project-payguard-2.jpg', 'project-payguard-3.jpg', 'project-payguard-4.jpg'],
+    video: { youtubeId: '', file: 'demos/payguard.mp4' },
+  },
+  {
+    id: 'bappa-check',
+    group: 'open-source',
+    num: '03 / Developer Tool · Python',
+    metric: '🙏',
+    name: 'bappa-check',
+    desc: 'An open-source pre-commit checker that catches leaked secrets, merge conflicts, syntax errors and debug leftovers. Clean code gets a blessing from an animated ASCII Ganesha. Published on PyPI.',
+    tags: ['Python', 'CLI', 'Git Hooks', 'PyPI', 'Open Source'],
+    link: 'https://github.com/ASHinarretable/bappa-check',
+    demo: { url: 'https://pypi.org/project/bappa-check/', label: 'PyPI' },
+    screenshots: ['project-bappa-check-1.jpg', 'project-bappa-check-2.jpg', 'project-bappa-check-3.jpg'],
+    video: { youtubeId: '', file: 'demos/bappa-check.mp4' },
+  },
+  {
+    id: 'jobfit',
+    group: 'previous',
+    num: '04 / Multi-Agent · LLM Orchestration',
+    metric: '7',
+    name: 'JobFit',
+    desc: 'AI resume tailoring & job-hunt platform — rewrites resumes and re-scores them live. 7 LLM agents orchestrated through a LangGraph state machine with parallel parsing, provider failover, and response caching; job data pulled via Greenhouse/Lever APIs. Runs at $0 infrastructure cost.',
+    tags: ['LangGraph', 'Multi-Agent', 'FastAPI', 'React', 'Supabase'],
+    link: 'https://github.com/ASHinarretable/JobFit/tree/main',
+    screenshots: ['project-jobfit-1.jpg', 'project-jobfit-2.jpg', 'project-jobfit-3.jpg', 'project-jobfit-4.jpg'],
+    video: { note: 'Shown with sample data', youtubeId: '', file: 'demos/jobfit.mp4' },
+  },
+  {
+    id: 'vajra',
+    group: 'previous',
+    num: '05 / Real-Time Data · Fraud Detection',
+    metric: '<50ms',
+    name: 'Vajra',
+    desc: 'Real-time UPI payment analytics & fraud detection platform — a streaming pipeline (Python → Kafka → PostgreSQL) tested against 46,390+ transactions with 99.8% data quality and sub-50ms latency. Orchestrated with Airflow, containerized with Docker.',
+    tags: ['Python', 'Kafka', 'PostgreSQL', 'Airflow', 'Grafana', 'Metabase', 'Docker'],
+    link: 'https://github.com/ASHinarretable/Vajra',
+    screenshots: ['project-vajra-1.jpg', 'project-vajra-2.jpg', 'project-vajra-3.jpg', 'project-vajra-4.jpg', 'project-vajra-5.jpg', 'project-vajra-6.jpg', 'project-vajra-7.jpg', 'project-vajra-8.jpg'],
+    video: { note: 'Platform screens are recreated, with sample data', youtubeId: '', file: 'demos/vajra.mp4' },
+  },
+  {
     id: 'visual-alchemy',
-    num: '01 / Computer Vision',
+    group: 'previous',
+    num: '06 / Computer Vision',
     metric: 'CV',
     name: 'Visual Alchemy',
     desc: 'Computer vision pipeline enhancing monocular videos with depth-based effects — parallax, lighting, blur, and anaglyph 3D conversion. Deployed as a Streamlit web app.',
     tags: ['OpenCV', 'Depth Estimation', 'Streamlit', 'Python'],
     link: 'https://github.com/ASHinarretable/Visual-Alchemy',
+    screenshots: ['project-visual-alchemy-1.jpg', 'project-visual-alchemy-2.jpg', 'project-visual-alchemy-3.jpg'],
+    video: { youtubeId: '', file: 'demos/visual-alchemy.mp4' },
   },
   {
     id: 'water-reminder',
-    num: '02 / Mobile · Health',
+    group: 'previous',
+    num: '07 / Mobile · Health',
     metric: '💧',
     name: 'Water Reminder',
     desc: 'Cross-platform mobile app to track daily water intake with smart reminders. Built with React Native frontend and Express.js backend with push notification scheduling.',
     tags: ['React Native', 'Express.js', 'Push Notifications', 'Node.js'],
     link: 'https://github.com/ASHinarretable/AquaRing',
-  },
-  {
-    id: 'image-extractor',
-    num: '03 / Web · Svelte',
-    metric: '⚡',
-    name: 'Image Extractor',
-    desc: 'Web tool built with Svelte that extracts and downloads all images from any web page URL. Built during IEEE Bombay × Alhansat internship.',
-    tags: ['Svelte', 'Web Scraping', 'IEEE Internship'],
-    link: 'https://github.com/ASHinarretable/Devstar_img.extractor',
-  },
-  {
-    id: 'resume-analyzer',
-    num: '04 / NLP + LLM',
-    metric: '89%',
-    name: 'Resume Analyzer',
-    desc: 'NLP + LLM resume parser using spaCy and LangChain achieving 89% accuracy on skill extraction. FastAPI backend with React frontend for real-time analysis.',
-    tags: ['LangChain', 'spaCy', 'FastAPI', 'React'],
-    link: 'https://github.com/ASHinarretable/JobFit',
-  },
-  {
-    id: 'multi-bank',
-    num: '05 / DSA · Java',
-    metric: '🥇',
-    name: 'Multi-Bank Management',
-    desc: 'Custom stack-based data structure in Java with O(log n) transaction processing. Won 1st place at Annual DSA Competition among 75+ teams.',
-    tags: ['Java', 'Data Structures', 'O(log n)', 'Competition'],
-    link: 'https://github.com/ASHinarretable/Buffer',
-  },
-  {
-    id: 'denigen',
-    num: '06 / Fashion · Web',
-    metric: '♻️',
-    name: 'Denigen — Denim Reimagined',
-    desc: 'Web platform for a sustainable denim upcycling venture — showcasing reimagined fashion pieces made from repurposed jeans. Bridges entrepreneurship, sustainability, and design.',
-    tags: ['Sustainability', 'Fashion Tech', 'Web', 'Upcycling'],
-    link: 'https://github.com/ASHinarretable/denigen-denim-reimagined',
+    screenshots: ['project-water-reminder-1.jpg', 'project-water-reminder-2.jpg', 'project-water-reminder-3.jpg'],
+    video: { youtubeId: '', file: 'demos/water-reminder.mp4' },
   },
 ]
 
 export const skills = {
   groups: [
     {
-      title: 'AI & Data',
-      tags: ['Python', 'LangChain', 'RAG', 'NLP', 'LLMs', 'FastAPI', 'Pinecone', 'SQL', 'Snowflake', 'OpenAI API', 'spaCy'],
+      title: 'Languages & Frameworks',
+      tags: ['Python', 'Java', 'Spring Boot', 'FastAPI', 'Node.js', 'Angular', 'React', 'React Native', 'Svelte', 'Express.js', 'JavaScript', 'SQL', 'HTML / CSS'],
     },
     {
-      title: 'Full Stack & Mobile',
-      tags: ['Angular', 'React', 'React Native', 'Svelte', 'Node.js', 'Express.js', 'REST APIs', 'HTML / CSS', 'JavaScript'],
+      title: 'AI & LLM Systems',
+      tags: ['LLMs', 'LangChain', 'RAG', 'Multi-Agent Orchestration', 'NLP', 'Pinecone', 'spaCy', 'OpenAI API'],
     },
     {
-      title: 'Testing & DevOps',
-      tags: ['Playwright', 'Pytest', 'Docker', 'Git', 'GitLab CI/CD', 'Azure', 'Jenkins'],
+      title: 'Cloud & DevOps',
+      tags: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI/CD', 'Git', 'Jenkins'],
+    },
+    {
+      title: 'Data & Automation',
+      tags: ['REST API Design', 'Kafka', 'Airflow', 'Snowflake', 'Tableau'],
+    },
+    {
+      title: 'Testing & Practices',
+      tags: ['Playwright', 'Pytest', 'Agile / Scrum', 'Jira', 'Test Automation'],
     },
   ],
   certs: [
@@ -170,6 +282,12 @@ export const skills = {
       name: 'PCAP – Certified Associate in Python',
       org: 'Python Institute',
       url: 'https://www.credly.com/badges/dfdd22f6-b848-47de-b6a7-3ebda32a507e/public_url',
+    },
+    {
+      id: 'claude-architect',
+      name: 'Claude Architect – Professional',
+      org: 'Anthropic',
+      url: 'https://www.credly.com/badges/4c09af0c-ed4e-46f9-bf45-521989a0879d/public_url',
       wide: true,
     },
   ],
@@ -230,7 +348,7 @@ export const beyond = [
 export const sectionMeta = {
   about: { eyebrow: 'About', title: null },
   experience: { eyebrow: 'Experience', title: ['Where I\'ve', 'shipped work.'] },
-  projects: { eyebrow: 'Projects', title: ['Things I\'ve', 'actually built.'] },
+  projects: { eyebrow: 'Projects', title: ['What I\'ve', 'built (beyond the day job).'] },
   skills: { eyebrow: 'Skills & Certifications', title: ['What I work', 'with.'] },
   beyond: { eyebrow: 'Beyond the Code', title: ['The rest', 'of me.'] },
   contact: { eyebrow: 'Contact', title: null },
@@ -240,7 +358,7 @@ export const contact = {
   headingLine1: 'Let\'s build',
   headingPrefix: 'something ',
   headingEmphasis: 'real.',
-  sub: 'Open to AI/ML and full-stack engineering roles. Always up for interesting problems.',
+  sub: 'Open to AI engineering roles. Always up for interesting problems.',
   links: [
     { id: 'email', label: 'Email', href: 'mailto:aishwaryapawar3082002@gmail.com' },
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/aishwarya-pawar-7057aish2002' },

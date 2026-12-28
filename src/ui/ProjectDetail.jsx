@@ -24,7 +24,7 @@ export default function ProjectDetail({ itemId }) {
         ))}
       </div>
       <a href={p.link} target="_blank" rel="noreferrer" className="project-link">
-        GitHub →
+        {p.linkLabel ?? 'GitHub'} →
       </a>
     </div>
   )

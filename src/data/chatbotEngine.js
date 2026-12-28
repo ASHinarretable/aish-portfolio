@@ -74,7 +74,7 @@ const experienceIntents = experience.map((e) => ({
   id: `exp-${e.id}`,
   keywords: [e.company.toLowerCase(), e.role.toLowerCase()],
   respond: () => ({
-    text: `${e.role} — ${e.company} (${e.date})\n${e.sub}\n\n${bulletList(e.bullets)}`,
+    text: `${e.role} — ${e.company} (${e.date})\n${e.sub}\n\n${bulletList(e.bullets ?? e.projects.flatMap((p) => p.bullets))}`,
     chips: ['Other roles', 'Projects'],
     scrollTo: 'experience',
   }),
@@ -94,7 +94,7 @@ const projectIntents = projects.map((p) => ({
   id: `proj-${p.id}`,
   keywords: [p.name.toLowerCase(), ...p.name.toLowerCase().split(/\s+/)],
   respond: () => ({
-    text: `${p.name} (${p.num})\n${p.desc}\n\nTags: ${p.tags.join(', ')}\nRepo: ${p.link}`,
+    text: `${p.name} (${p.num})${p.status ? `\nStatus: ${p.status}` : ''}\n${p.desc}\n\nTags: ${p.tags.join(', ')}\n${p.linkLabel ?? 'Repo'}: ${p.link}`,
     chips: ['Other projects'],
     scrollTo: 'projects',
   }),

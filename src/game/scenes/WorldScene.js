@@ -1,3 +1,4 @@
+import { PLAYER_TEXTURE } from './BootScene.js'
 import Phaser from 'phaser'
 import { ZONES } from '../../data/zones.js'
 import { useGameStore } from '../../state/useGameStore.js'
@@ -33,7 +34,7 @@ export default class WorldScene extends Phaser.Scene {
     this.player.setCollideWorldBounds(true)
     // Texture is 20x28 grid baked at 2.5x scale (50x70 px); collide with
     // the feet region only so the head can overlap building bottoms.
-    this.player.setSize(30, 12).setOffset(10, 55)
+    this.player.setScale(PLAYER_TEXTURE.scale).setSize(78, 36).setOffset(36, 212)
     this.player.setDepth(this.player.y)
     this.facing = 'down'
 

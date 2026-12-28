@@ -17,7 +17,6 @@ export default function AboutContent() {
   return (
     <div className="about-grid">
       <div className="about-text">
-        <div className="about-highlight">{about.highlight}</div>
         {about.paragraphs.map((p, i) => (
           <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
         ))}

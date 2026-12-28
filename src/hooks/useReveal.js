@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 // Attaches an IntersectionObserver to the returned ref; once the element
 // scrolls into view it flips to true and stays true (matches the
 // scroll-reveal behavior of the original static site).
-export function useReveal(threshold = 0.12) {
+export function useReveal(inset = 60) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
 
@@ -19,11 +19,11 @@ export function useReveal(threshold = 0.12) {
           }
         })
       },
-      { threshold }
+      { rootMargin: `0px 0px -${inset}px 0px` } // a fixed distance, so tall blocks don't stay blank
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [threshold])
+  }, [inset])
 
   return [ref, visible]
 }
