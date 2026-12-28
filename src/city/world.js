@@ -383,7 +383,7 @@ export function createWorld(canvas, sim, cast, { lite }) {
   // ---- A little plane towing her message along the beach
   const plane = new THREE.Group()
   const pb = new Batch().add(new THREE.CapsuleGeometry(0.7, 4, 4, 10), '#fbf3ea', [0, 0, 0], [PI / 2, 0, 0]).box(9, 0.14, 1.4, '#e8503a', [0, 0.6, 0.6]).box(3, 0.1, 0.8, '#e8503a', [0, 0.2, -2.4]).box(0.1, 1.3, 0.9, '#e8503a', [0, 0.8, -2.4])
-  const banner = neonSign('OPEN TO AI ENGINEERING ROLES', '#ffd23f', 5)
+  const banner = neonSign('OPEN TO INTERESTING PROBLEMS', '#ffd23f', 5)
   banner.rotation.y = PI / 2
   banner.position.z = -20
   const back = banner.clone()

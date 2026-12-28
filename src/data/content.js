@@ -358,11 +358,11 @@ export const contact = {
   headingLine1: 'Let\'s build',
   headingPrefix: 'something ',
   headingEmphasis: 'real.',
-  sub: 'Open to AI engineering roles. Always up for interesting problems.',
+  sub: 'Open to complex problems, AI solutions and anything interesting.',
   links: [
     { id: 'email', label: 'Email', href: 'mailto:aishwaryapawar3082002@gmail.com' },
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/aishwarya-pawar-7057aish2002' },
     { id: 'github', label: 'GitHub', href: 'https://github.com/ASHinarretable' },
   ],
-  footer: 'Designed & built with intention · 2025',
+  footer: `© ${new Date().getFullYear()} Aishwarya Pawar. All rights reserved.`,
 }
