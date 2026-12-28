@@ -22,35 +22,34 @@ function computeLayout(w, h) {
     const between = 44
     const top = max(278, h * 0.33)
     const free = w - gutter * 2 - between * 2 - gap
-    const u = min(free / 4.5, ((h - top - 40 - gap) / 2) * RATIO)
-    const x0 = (w - (u * 4.5 + between * 2 + gap)) / 2
-    const x1 = x0 + u * 1.5 + between
+    const u = min(free / 4.25, ((h - top - 40 - gap) / 2) * RATIO)
+    const x0 = (w - (u * 4.25 + between * 2 + gap)) / 2
+    const x1 = x0 + u * 1.25 + between
     const x2 = x1 + u + between
     labels[current.id] = { x: x0, y: top - 34 }
     labels[open.id] = { x: x1, y: top - 34 }
     labels[previous.id] = { x: x2, y: top - 34 }
-    place(current.items[0], x0, top, u * 1.5)
+    // The main project is larger; whatever else is in progress sits under it.
+    place(current.items[0], x0, top, u * 1.25)
+    place(current.items[1], x0, top + (u * 1.25) / RATIO + gap, u * 0.75)
     open.items.forEach((p, i) => place(p, x1, top + i * (u / RATIO + gap), u))
     previous.items.forEach((p, i) => place(p, x2 + (i % 2) * (u + gap), top + Math.floor(i / 2) * (u / RATIO + gap), u))
-    return { rects, labels, corner: { x: w - gutter - 80, y: top - 50, w: 104 }, blurb: { x: x0, y: top + (u * 1.5) / RATIO + 14, w: u * 1.5 } }
+    return { rects, labels, corner: { x: w - gutter - 80, y: top - 50, w: 104 } }
   }
 
   const gap = 12
   const labelH = 26
   const top = 172
-  const u = min((w - 40 - gap) / 2, ((h - top - 72 - labelH * 3 - gap * 4) / 4.3) * RATIO)
+  const u = min((w - 40 - gap) / 2, ((h - top - 72 - labelH * 3 - gap * 4) / 4) * RATIO)
   const x0 = (w - u * 2 - gap) / 2
   let y = top
-  labels[current.id] = { x: x0, y }
-  place(current.items[0], x0, y + labelH, u * 1.3)
-  y += labelH + (u * 1.3) / RATIO + gap
-  for (const g of [open, previous]) {
+  for (const g of [current, open, previous]) {
     labels[g.id] = { x: x0, y }
     y += labelH
     g.items.forEach((p, i) => place(p, x0 + (i % 2) * (u + gap), y + Math.floor(i / 2) * (u / RATIO + gap), u))
     y += Math.ceil(g.items.length / 2) * (u / RATIO + gap)
   }
-  return { rects, labels, corner: { x: w - 58, y: top + labelH + 92, w: 74 }, blurb: null }
+  return { rects, labels, corner: { x: w - 52, y: top - 8, w: 56 } }
 }
 
 export default function ProjectsStage() {
@@ -172,9 +171,6 @@ export default function ProjectsStage() {
             ))}
           </div>
         ))}
-        {layout?.blurb && (
-          <p className="stage-blurb" style={{ left: layout.blurb.x, top: layout.blurb.y, width: layout.blurb.w }}>{byGroup[0].items[0].desc}</p>
-        )}
       </div>
       {active && <ProjectModal p={active} onClose={() => setOpenId(null)} />}
     </section>

@@ -59,11 +59,11 @@
   --tear: rgba(0, 0, 0, 0.55);
 }
 
-/* Grain. Multiplying a near-white tile keeps text contrast untouched. */
+/* Grain: a see-through tile of faint shadows. Not background-blend-mode, which
+   phones can paint over the text of tall sections once the tile has loaded. */
 .classic section.sheet:not(#hero):not(#contact), .classic .leaf, .classic .btn-outline {
-  background-image: url('/assets/paper.webp');
+  background-image: url('/assets/grain.webp');
   background-size: 380px;
-  background-blend-mode: multiply;
 }
 .classic .sheet { position: relative; z-index: 0; }
 .classic #about.sheet { --own: var(--sheet-about); background-color: var(--own); }
@@ -116,11 +116,10 @@
   min-height: 100svh; padding: 7rem var(--gutter) 5rem; overflow: hidden; justify-content: center;
   background-color: var(--sheet-hero);
   background-image:
-    url('/assets/paper.webp'),
+    url('/assets/grain.webp'),
     repeating-linear-gradient(90deg, var(--check) 0 44px, transparent 44px 88px),
     repeating-linear-gradient(0deg, var(--check) 0 44px, transparent 44px 88px);
   background-size: 380px, auto, auto;
-  background-blend-mode: multiply;
 }
 .hero-copy { position: relative; z-index: 1; max-width: min(100%, 60rem); }
 .classic .hero-tag { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-family: var(--font-display); font-weight: 600; color: var(--text); }
@@ -151,12 +150,11 @@
 .stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage-head { position: absolute; left: var(--gutter); top: clamp(84px, 12vh, 118px); pointer-events: none; }
 .stage-head .section-title { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.04; margin: 0; }
-.stage-label, .stage-blurb { position: absolute; opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; }
+.stage-label { position: absolute; opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; }
 .stage-label { font-size: 0.98rem; font-weight: 700; color: #f2bf4b; }
-.stage-blurb { font-size: 0.92rem; line-height: 1.6; color: #cbd3ec; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .stage-card { position: absolute; background: transparent; border: 0; border-radius: 12px; visibility: hidden; }
 .stage-card:focus-visible { outline: 3px solid #f2bf4b; outline-offset: 3px; }
-.settled .stage-label, .settled .stage-blurb { opacity: 1; transform: none; }
+.settled .stage-label { opacity: 1; transform: none; }
 .settled .stage-card { visibility: visible; }
 
 .classic .project-modal, .classic .project-modal-bar { background: var(--leaf); }
@@ -166,11 +164,10 @@
 .classic #contact.sheet-contact {
   background-color: var(--sheet-hero); padding-bottom: 0;
   background-image:
-    url('/assets/paper.webp'),
+    url('/assets/grain.webp'),
     repeating-linear-gradient(90deg, var(--check) 0 44px, transparent 44px 88px),
     repeating-linear-gradient(0deg, var(--check) 0 44px, transparent 44px 88px);
   background-size: 380px, auto, auto;
-  background-blend-mode: multiply;
 }
 .sheet-contact .stardust-photo { margin-bottom: 2rem; }
 .classic .contact-sub, .classic .contact-link { color: var(--text-body); }
@@ -194,7 +191,7 @@
   .hero-star-2 { left: 90%; top: 40%; }
   .hero-star-3 { left: 6%; top: 78%; }
   .classic .hero-name { font-size: 11vw; }
-  .stage-head { top: 80px; }
+  .stage-head { top: 80px; right: 112px; }
   .stage-head .section-title { font-size: min(1.25rem, 4.5vw); }
   .stage-head .section-eyebrow { margin-bottom: 0.4rem; }
 }

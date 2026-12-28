@@ -15,7 +15,8 @@ function ShotPlaceholder({ candidates }) {
 }
 
 function ProjectLinks({ p }) {
-  const links = [{ url: p.link, label: p.linkLabel ?? 'GitHub' }, ...(p.demo ? [p.demo] : [])]
+  const links = [...(p.link ? [{ url: p.link, label: p.linkLabel ?? 'GitHub' }] : []), ...(p.demo ? [p.demo] : [])]
+  if (!links.length) return null
   return (
     <div className="project-links">
       {links.map((l) => (

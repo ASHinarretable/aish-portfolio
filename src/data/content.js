@@ -153,9 +153,20 @@ export const projects = [
     video: { youtubeId: '', file: 'demos/vane.mp4' },
   },
   {
+    id: 'esp32-s3',
+    group: 'current',
+    num: '02 / Hardware · Embedded',
+    metric: '🔌',
+    name: 'ESP32-S3',
+    status: 'In progress',
+    desc: 'A hardware project I’m building on a Waveshare ESP32-S3 board. It’s still in progress, so more on what it does soon.',
+    tags: ['ESP32-S3', 'Waveshare', 'Embedded', 'Hardware'],
+    screenshots: ['project-esp32-s3-1.jpg'],
+  },
+  {
     id: 'payguard',
     group: 'open-source',
-    num: '02 / AI Agent Safety · Payments',
+    num: '03 / AI Agent Safety · Payments',
     metric: '🛡️',
     name: 'PayGuard',
     desc: 'An open-source safety proxy for AI agents that move money. It sits between the agent and the payment provider, and blocks or escalates refunds that should not happen. In a Razorpay test account, all 3 planted refund scams went to a human instead of being paid.',
@@ -168,7 +179,7 @@ export const projects = [
   {
     id: 'bappa-check',
     group: 'open-source',
-    num: '03 / Developer Tool · Python',
+    num: '04 / Developer Tool · Python',
     metric: '🙏',
     name: 'bappa-check',
     desc: 'An open-source pre-commit checker that catches leaked secrets, merge conflicts, syntax errors and debug leftovers. Clean code gets a blessing from an animated ASCII Ganesha. Published on PyPI.',
@@ -181,7 +192,7 @@ export const projects = [
   {
     id: 'jobfit',
     group: 'previous',
-    num: '04 / Multi-Agent · LLM Orchestration',
+    num: '05 / Multi-Agent · LLM Orchestration',
     metric: '7',
     name: 'JobFit',
     desc: 'AI resume tailoring & job-hunt platform — rewrites resumes and re-scores them live. 7 LLM agents orchestrated through a LangGraph state machine with parallel parsing, provider failover, and response caching; job data pulled via Greenhouse/Lever APIs. Runs at $0 infrastructure cost.',
@@ -193,7 +204,7 @@ export const projects = [
   {
     id: 'vajra',
     group: 'previous',
-    num: '05 / Real-Time Data · Fraud Detection',
+    num: '06 / Real-Time Data · Fraud Detection',
     metric: '<50ms',
     name: 'Vajra',
     desc: 'Real-time UPI payment analytics & fraud detection platform — a streaming pipeline (Python → Kafka → PostgreSQL) tested against 46,390+ transactions with 99.8% data quality and sub-50ms latency. Orchestrated with Airflow, containerized with Docker.',
@@ -205,7 +216,7 @@ export const projects = [
   {
     id: 'visual-alchemy',
     group: 'previous',
-    num: '06 / Computer Vision',
+    num: '07 / Computer Vision',
     metric: 'CV',
     name: 'Visual Alchemy',
     desc: 'Computer vision pipeline enhancing monocular videos with depth-based effects — parallax, lighting, blur, and anaglyph 3D conversion. Deployed as a Streamlit web app.',
@@ -217,7 +228,7 @@ export const projects = [
   {
     id: 'water-reminder',
     group: 'previous',
-    num: '07 / Mobile · Health',
+    num: '08 / Mobile · Health',
     metric: '💧',
     name: 'Water Reminder',
     desc: 'Cross-platform mobile app to track daily water intake with smart reminders. Built with React Native frontend and Express.js backend with push notification scheduling.',

@@ -94,7 +94,7 @@ const projectIntents = projects.map((p) => ({
   id: `proj-${p.id}`,
   keywords: [p.name.toLowerCase(), ...p.name.toLowerCase().split(/\s+/)],
   respond: () => ({
-    text: `${p.name} (${p.num})${p.status ? `\nStatus: ${p.status}` : ''}\n${p.desc}\n\nTags: ${p.tags.join(', ')}\n${p.linkLabel ?? 'Repo'}: ${p.link}`,
+    text: `${p.name} (${p.num})${p.status ? `\nStatus: ${p.status}` : ''}\n${p.desc}\n\nTags: ${p.tags.join(', ')}${p.link ? `\n${p.linkLabel ?? 'Repo'}: ${p.link}` : ''}`,
     chips: ['Other projects'],
     scrollTo: 'projects',
   }),
