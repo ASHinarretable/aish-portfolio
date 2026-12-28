@@ -52,10 +52,20 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light')
   const downloadResume = useGameStore((s) => s.downloadResume)
   const heroRef = useRef(null)
+  const bannerRef = useRef(null)
+  const [bannerHeight, setBannerHeight] = useState(38)
   const viewWorkRef = useMagnetic()
   const getInTouchRef = useMagnetic()
   const resumeRef = useMagnetic()
   const playBtnRef = useMagnetic()
+
+  // The banner wraps on narrow screens, so the menu sits below its real height.
+  useEffect(() => {
+    if (!showBanner) return
+    const ro = new ResizeObserver(() => setBannerHeight(bannerRef.current?.offsetHeight ?? 0))
+    ro.observe(bannerRef.current)
+    return () => ro.disconnect()
+  }, [showBanner])
 
   useEffect(() => {
     function onScroll() {
@@ -96,14 +106,14 @@ export default function ClassicMode({ onPlayGame, showBanner, onDismissBanner })
       <CustomCursor />
       <AishhChat />
       {showBanner && (
-        <div className="mode-banner" role="banner">
-          <span>🎮 There's an interactive version of this site — explore a whole pixel world.</span>
+        <div className="mode-banner" role="banner" ref={bannerRef}>
+          <span>There's a GTA-inspired game in here.</span>
           <button onClick={onPlayGame}>Try Game Mode</button>
           <button className="dismiss" onClick={onDismissBanner}>Not now</button>
         </div>
       )}
 
-      <nav className={`classic-nav${scrolled ? ' scrolled' : ''}`} style={{ top: showBanner ? '2.4rem' : 0 }}>
+      <nav className={`classic-nav${scrolled ? ' scrolled' : ''}`} style={{ top: showBanner ? bannerHeight : 0 }}>
         <a href="#hero" className="nav-logo">AP.</a>
         <div className="nav-right">
           <ul className="nav-links">

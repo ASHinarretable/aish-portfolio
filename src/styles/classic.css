@@ -311,7 +311,9 @@ section.classic-section { padding: 7rem var(--gutter); }
 .footer-line { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
 
 .reveal { opacity: 0; transform: translateY(30px); }
-@media (prefers-reduced-motion: reduce) {
+/* Phones and tablets never hide text behind a script: a stalled fade-in would
+   leave the sections as blank paper. */
+@media (prefers-reduced-motion: reduce), (max-width: 900px), (pointer: coarse) {
   .reveal { opacity: 1; transform: none; }
 }
 

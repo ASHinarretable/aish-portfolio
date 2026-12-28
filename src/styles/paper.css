@@ -186,7 +186,7 @@
   .avatar, .sheet-head .avatar { height: 230px; margin-inline: auto; align-self: center; }
   .leaf { padding: 2.5rem var(--gutter) 3rem; }
   .classic #hero.sheet-hero { justify-content: flex-start; padding: 6.5rem var(--gutter) 280px; }
-  .mode-banner ~ main #hero.sheet-hero { padding-top: 9rem; }
+  .mode-banner ~ main #hero.sheet-hero { padding-top: 11.5rem; }
   .hero-avatar { right: 50%; transform: translateX(50%); bottom: 18px; }
   .hero-avatar .avatar { height: 250px; }
   .hero-star-0 { left: 82%; top: 12%; }

@@ -131,7 +131,7 @@ export default function SkillsStage() {
     const soon = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       soon.disconnect()
-      import('./skillsPhysics.js').then((m) => { if (!dead) { lib = m; build() } })
+      import('./skillsPhysics.js').then((m) => { if (!dead) { lib = m; build() } }).catch(() => { if (!dead) setSorted(true) })
     }, { rootMargin: '900px 0px' })
     if (!calm) { io.observe(pit); soon.observe(pit) }
     const ro = new ResizeObserver(() => { if (Math.abs(pit.clientWidth - width) > 2) build() })
