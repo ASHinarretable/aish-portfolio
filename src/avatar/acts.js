@@ -80,6 +80,52 @@ export function star(ctx, x, y, r, fill) {
   ctx.fill()
 }
 
+// An open book seen from the front: two covers, the pages just showing above
+// them, and one page lifting over the spine while `turn` runs from 0 to 1.
+function book(ctx, y, turn) {
+  ctx.save()
+  ctx.translate(231, y)
+  const page = (x, lift) => {
+    ctx.beginPath()
+    ctx.moveTo(0, -72)
+    ctx.quadraticCurveTo(x * 0.5, -104 - lift, x, -86 - lift)
+    ctx.lineTo(x, 60)
+    ctx.lineTo(0, 74)
+    ctx.closePath()
+    ctx.fill()
+    ctx.stroke()
+  }
+  ctx.strokeStyle = INK
+  ctx.lineWidth = 6
+  ctx.lineJoin = 'round'
+  ctx.fillStyle = '#fff6df'
+  page(-122, 6)
+  page(122, 6)
+  if (turn > 0 && turn < 1) page(cos(turn * PI) * 120, sin(turn * PI) * 52)
+  for (const s of [-1, 1]) {
+    ctx.fillStyle = '#c8452f'
+    ctx.beginPath()
+    ctx.moveTo(0, -66)
+    ctx.lineTo(s * 134, -84)
+    ctx.lineTo(s * 134, 72)
+    ctx.lineTo(0, 90)
+    ctx.closePath()
+    ctx.fill()
+    ctx.stroke()
+  }
+  ctx.fillStyle = '#9c3020'
+  ctx.fillRect(-11, -66, 22, 156)
+  star(ctx, 70, 2, 26, GOLD)
+  // Her fingers, curled round the outer edges.
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = INK
+    ctx.beginPath(); ctx.roundRect(s * 124 - 19, 2 + i * 17, 38, 19, 8); ctx.fill()
+    ctx.fillStyle = '#b98055'
+    ctx.beginPath(); ctx.roundRect(s * 124 - 15, 5 + i * 17, 30, 13, 5); ctx.fill()
+  }
+  ctx.restore()
+}
+
 const CODE = ['agent.run()', 'pytest -q', 'git push', 'llm.plan()', 'deploy ok', 'retry(3)']
 
 function drum(ctx, t, hit) {
@@ -179,6 +225,11 @@ export const ACTS = {
   present: (t) => {
     const pose = { ...calm(t), upL: 58, foL: 48 + wave(t, 0.4, 5), upR: -58, foR: -48 + wave(t, 0.4, 5), smile: 1 }
     return { pose }
+  },
+
+  read: (t) => {
+    const pose = { ...calm(t), head: wave(t, 0.14, 2.5), upL: 16, foL: -30, upR: -16, foR: 30, smile: 1 }
+    return { pose, front: (ctx) => book(ctx, 424 + pose.bob, ((t + 1.5) % 3.2) / 0.8) }
   },
 
   juggle: (t) => {

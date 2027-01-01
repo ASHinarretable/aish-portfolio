@@ -15,10 +15,10 @@ const BEATS = [
   { look: 'sunset', act: 'wave', word: 'AISHWARYA', slam: true, line: 'Okay, hi! I’m Aishwarya. I’m an AI engineer.' },
   { look: 'day', act: 'talk', word: 'THE DAY JOB', line: 'At Synechron I build AI for capital markets, and I lead the testing, security and releases that keep it running.', panels: ['portfolio_me2.jpg'].map(assetUrl) },
   { look: 'neon', act: 'present', word: 'AFTER HOURS', line: 'After work I build my own things. Right now that’s Vane, an assistant you can talk to.', panels: ['vane', 'payguard', 'vajra', 'jobfit'].map(shot) },
-  { look: 'festival', act: 'dhol', word: 'DHOL', line: 'And when I’m not coding, I’m loud. I played dhol in a Dhol Tasha group.' },
+  { look: 'library', act: 'read', word: 'BOOKS', line: 'And when I’m not coding, I read books.' },
   { look: 'finale', act: 'walk', full: true, word: '', line: '' },
 ]
-const FLOOR = { code: 534, dhol: 640 }
+const FLOOR = { code: 534, read: 534 }
 
 export default function StoryIntro({ onDone }) {
   const root = useRef(null)
